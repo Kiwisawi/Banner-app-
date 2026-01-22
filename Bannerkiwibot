@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Заказ баннеров</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#0f0f10;
+      color:white;
+    }
+    .wrap{
+      padding:16px;
+      padding-bottom:90px;
+    }
+    .card{
+      background:#1c1c1e;
+      border-radius:16px;
+      padding:16px;
+      margin-bottom:12px;
+      border:1px solid #2a2a2a;
+    }
+    h2,h3{margin:0 0 10px 0}
+    .price{
+      display:flex;
+      justify-content:space-between;
+      padding:10px 0;
+      border-bottom:1px solid #2a2a2a;
+    }
+    .price:last-child{border-bottom:none}
+    input, select, textarea{
+      width:100%;
+      margin-top:8px;
+      margin-bottom:12px;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid #333;
+      background:#0f0f10;
+      color:white;
+      outline:none;
+      box-sizing:border-box;
+    }
+    textarea{min-height:80px; resize:none}
+    .btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:#2f7cff;
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+    }
+    .bottom{
+      position:fixed;
+      bottom:0; left:0; right:0;
+      background:#1c1c1e;
+      border-top:1px solid #2a2a2a;
+      padding:12px;
+    }
+    .small{opacity:.8; font-size:13px}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>🦉 Заказ баннеров</h2>
+      <p class="small">Быстро • Качественно • Печать и дизайн</p>
+    </div>
+
+    <div class="card">
+      <h3>📌 Цены (пример)</h3>
+      <div class="price"><span>Баннер 1×1 м</span><b>от 900 ₽</b></div>
+      <div class="price"><span>Баннер 2×1 м</span><b>от 1600 ₽</b></div>
+      <div class="price"><span>Баннер 3×1 м</span><b>от 2300 ₽</b></div>
+      <p class="small">*Цена зависит от материала и креплений</p>
+    </div>
+
+    <div class="card">
+      <h3>📝 Оформить заказ</h3>
+
+      <label>Ваше имя</label>
+      <input id="name" placeholder="Например: Алина" />
+
+      <label>Телефон</label>
+      <input id="phone" placeholder="+7..." />
+
+      <label>Размер баннера</label>
+      <select id="size">
+        <option value="1×1 м">1×1 м</option>
+        <option value="2×1 м">2×1 м</option>
+        <option value="3×1 м">3×1 м</option>
+        <option value="Другое">Другое</option>
+      </select>
+
+      <label>Количество</label>
+      <input id="count" type="number" min="1" value="1" />
+
+      <label>Комментарий</label>
+      <textarea id="comment" placeholder="Материал, люверсы, срочность, адрес доставки..."></textarea>
+
+      <button class="btn" onclick="sendOrder()">📩 Отправить заявку</button>
+      <p class="small">После отправки мы свяжемся с вами ❤️</p>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <button class="btn" onclick="sendOrder()">🚀 Оформить заказ</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function sendOrder(){
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const size = document.getElementById("size").value;
+      const count = document.getElementById("count").value;
+      const comment = document.getElementById("comment").value.trim();
+
+      if(!name || !phone){
+        alert("Пожалуйста, заполните имя и телефон 🙂");
+        return;
+      }
+
+      const text =
+        "🧾 Заявка на баннер\n\n" +
+        "👤 Имя: " + name + "\n" +
+        "📞 Телефон: " + phone + "\n" +
+        "📏 Размер: " + size + "\n" +
+        "🔢 Количество: " + count + "\n" +
+        "💬 Комментарий: " + (comment || "—");
+
+      // Отправляем данные в бота
+      tg.sendData(text);
+
+      alert("Заявка отправлена! 🦉✨");
+      tg.close();
+    }
+  </script>
+</body>
+</html>
